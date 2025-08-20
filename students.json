@@ -1,0 +1,108 @@
+[
+  {
+    "roll": 101,
+    "name": "Alice",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Present"
+    }
+  },
+  {
+    "roll": 102,
+    "name": "Bob",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Absent"
+    }
+  },
+  {
+    "roll": 103,
+    "name": "Charlie",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Absent"
+    }
+  },
+  {
+    "roll": 104,
+    "name": "David",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Present"
+    }
+  },
+  {
+    "roll": 105,
+    "name": "Emma",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Absent"
+    }
+  },
+  {
+    "roll": 106,
+    "name": "Frank",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Present"
+    }
+  },
+  {
+    "roll": 107,
+    "name": "Grace",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Present"
+    }
+  },
+  {
+    "roll": 108,
+    "name": "Hannah",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Present"
+    }
+  },
+  {
+    "roll": 109,
+    "name": "Ivan",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Present"
+    }
+  },
+  {
+    "roll": 110,
+    "name": "Julia",
+    "attendance": {
+      "2025-08-18": "Present",
+      "2025-08-20": "Absent"
+    }
+  },
+  {
+    "roll": "MC23BT002",
+    "name": "Juhi",
+    "attendance": {
+      "2025-08-20": "Present"
+    }
+  },
+  {
+    "roll": "119",
+    "name": "Yaanshi",
+    "attendance": {
+      "2025-08-20": "Absent"
+    }
+  },
+  {
+    "roll": "120",
+    "name": "Abhishek",
+    "attendance": {
+      "2025-08-20": "Present"
+    }
+  },
+  {
+    "roll": "121",
+    "name": "Gautam",
+    "attendance": {}
+  }
+]

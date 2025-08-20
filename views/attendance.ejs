@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= edit ? "Edit Attendance" : "Take Attendance" %></title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .container {
+      margin-top: 40px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: #343a40;
+    }
+    table {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+    th {
+      background: #343a40;
+      color: white;
+      text-align: center;
+    }
+    td {
+      vertical-align: middle;
+      text-align: center;
+    }
+    .btn-present {
+      background-color: #28a745;
+      color: white;
+      border-radius: 20px;
+      padding: 5px 15px;
+      transition: 0.3s;
+    }
+    .btn-present.active {
+      background-color: #218838;
+    }
+    .btn-present:hover {
+      opacity: 0.9;
+    }
+    button[type="submit"] {
+      margin-top: 20px;
+      border-radius: 30px;
+      padding: 10px 30px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><%= edit ? "✏️ Edit Attendance" : "📋 Take Attendance" %> for <%= today %></h1>
+    <form action="/attendance" method="POST">
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% students.forEach(student => { 
+              let statusToday = student.attendance ? student.attendance[today] : null;
+          %>
+            <tr>
+              <td><%= student.roll %></td>
+              <td><%= student.name %></td>
+              <td>
+                <!-- Hidden input default Absent -->
+                <input type="hidden" name="status_<%= student.roll %>" value="Absent">
+                <!-- Present button -->
+                <button type="button" 
+                        class="btn btn-present <%= statusToday === "Present" ? "active" : "" %>" 
+                        onclick="markPresent(this, '<%= student.roll %>')">
+                  <%= statusToday === "Present" ? "✅ Present" : "Present" %>
+                </button>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary">💾 <%= edit ? "Update Attendance" : "Save Attendance" %></button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function markPresent(button, roll) {
+      button.classList.toggle("active");
+      let isActive = button.classList.contains("active");
+      let hiddenInput = document.querySelector(`input[name="status_${roll}"]`);
+
+      if (isActive) {
+        hiddenInput.value = "Present";
+        button.textContent = "✅ Present";
+      } else {
+        hiddenInput.value = "Absent";
+        button.textContent = "Present";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Already Taken</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: #f9f9f9;
+    }
+    .msg-box {
+      background: #fff;
+      padding: 20px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    h1 {
+      color: #2ecc71;
+    }
+    .btn {
+      display: inline-block;
+      margin: 15px 10px 0;
+      text-decoration: none;
+      background: #3498db;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #2980b9;
+    }
+    .btn-edit {
+      background: #f39c12;
+    }
+    .btn-edit:hover {
+      background: #e67e22;
+    }
+  </style>
+</head>
+<body>
+  <div class="msg-box">
+    <h1>✅ Attendance for <%= today %> is already marked!</h1>
+    <a href="/Admin" class="btn">Go Back to Home</a>
+    <a href="/attendance/edit" class="btn btn-edit" <%=edit=true %>>✏️ Edit Attendance</a>
+  </div>
+</body>
+</html>

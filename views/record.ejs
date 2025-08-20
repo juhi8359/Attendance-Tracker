@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Record</title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+</head>
+<body class="p-4">
+  <h1 class="mb-4">Attendance Record</h1>
+
+  <!-- Download button -->
+  <a href="/download-report" class="btn btn-success mb-3">📥 Download Attendance Report (CSV)</a>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <% dates.forEach(date => { %>
+          <th><%= date %></th>
+        <% }) %>
+        <th>Total Classes</th>
+        <th>Total Present</th>
+        <th>Percentage (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach(student => { %>
+        <tr>
+          <td><%= student.roll %></td>
+          <td><%= student.name %></td>
+          <% dates.forEach(date => { %>
+            <td>
+              <%= student.attendance && student.attendance[date] ? student.attendance[date] : "N/A" %>
+            </td>
+          <% }) %>
+          <td><%= student.totalClasses %></td>
+          <td><%= student.totalPresent %></td>
+          <td><%= student.Percentage %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>
